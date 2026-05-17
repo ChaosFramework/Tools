@@ -1,7 +1,7 @@
 bl_info = {
     "name": "Export ChaosMesh",
     "author": "ChaosTechnology",
-    "blender": (5, 1, 0),
+    "blender": (4, 2, 0),
     "version": (0,0,1),
     "location": "File > Import-Export",
     "description": "Exports to the .gmdl format",

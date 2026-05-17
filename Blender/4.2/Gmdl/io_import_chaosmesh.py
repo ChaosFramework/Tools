@@ -2,7 +2,7 @@ bl_info = {
     "name": "Import ChaosMesh",
     "author": "InsanityCode",
     "version": (1, 1),
-    "blender": (5, 1, 0),
+    "blender": (4, 2, 0),
     "location": "File > Import > ChaosMesh (.gmdl)",
     "description": "Import mesh files for ChaosFramework.Shapes",
     "category": "Import-Export",
@@ -19,7 +19,8 @@ import os
 class ImportGmdl(Operator, ImportHelper):
     bl_idname = "import_mesh.chaos_mesh"
     bl_label = "Import Gmdl"
-    filename_ext: StringProperty(default=".gmdl")
+
+    filename_ext = '.gmdl'
     filter_glob: StringProperty(default="*.gmdl", options={'HIDDEN'})
 
     def execute(self, context):
