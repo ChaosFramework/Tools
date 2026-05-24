@@ -38,21 +38,22 @@ faces = [
     ("negz", Vector(( 0,  0, -1)), Vector((0,  1, 0))),
 ]
 
-# render
-for name, dir, up in faces:
-    right = up.cross(dir)
+try:
+    # render
+    for name, dir, up in faces:
+        right = up.cross(dir)
 
-    cam_rot = Matrix((-right, up, -dir)).transposed()
-    sky_cam.matrix_world = Matrix.Translation(sky_cam.location) @ cam_rot.to_4x4()
+        cam_rot = Matrix((-right, up, -dir)).transposed()
+        sky_cam.matrix_world = Matrix.Translation(sky_cam.location) @ cam_rot.to_4x4()
 
-    scene.render.filepath = os.path.join(out_dir, f"{name}.png")
-    bpy.ops.render.render(write_still=True)
-
-# cleanup
-scene.camera = prev_cam
-scene.render.resolution_x = prev_resx
-scene.render.resolution_y = prev_resy
-scene.render.image_settings.file_format = prev_ffmt
-bpy.data.objects.remove(sky_cam, do_unlink=True)
-if sky_cam_data.users == 0:
-    bpy.data.cameras.remove(sky_cam_data)
+        scene.render.filepath = os.path.join(out_dir, f"{name}.png")
+        bpy.ops.render.render(write_still=True)
+finally:
+    # cleanup
+    scene.camera = prev_cam
+    scene.render.resolution_x = prev_resx
+    scene.render.resolution_y = prev_resy
+    scene.render.image_settings.file_format = prev_ffmt
+    bpy.data.objects.remove(sky_cam, do_unlink=True)
+    if sky_cam_data.users == 0:
+        bpy.data.cameras.remove(sky_cam_data)
